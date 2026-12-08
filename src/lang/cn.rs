@@ -46,6 +46,8 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("QQ Group", "QQ 群（问题反馈/软件更新）"),
         ("Support & Feedback", "问题反馈与软件更新"),
         ("Join our QQ group for help and updates", "加入 QQ 群获取使用帮助与新版软件"),
+        ("About YuYan", "关于雨燕"),
+        ("Slogan_tip", "轻快如燕，连接无界。"),
         ("About", "关于"),
         ("Slogan_tip", "在这个混乱的世界中，用心制作！"),
         ("Privacy Statement", "隐私声明"),

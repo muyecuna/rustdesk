@@ -1,4 +1,4 @@
-package com.carriez.flutter_hbb
+package com.muyecuna.yuyan
 
 /**
  * Handle events from flutter
