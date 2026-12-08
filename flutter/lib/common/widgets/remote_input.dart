@@ -103,6 +103,8 @@ class _RawTouchGestureDetectorRegionState
   Offset _lastPosOfDoubleTapDown = Offset.zero;
   bool _touchModePanStarted = false;
   Offset _doubleFinerTapPosition = Offset.zero;
+  DateTime? _lastDoubleFinerTapTime;
+  bool _smartZoomed = false;
 
   // For mouse mode, we need to block the events when the cursor is in a blocked area.
   // So we need to cache the last tap down position.
@@ -312,6 +314,22 @@ class _RawTouchGestureDetectorRegionState
       return;
     }
 
+    // Touch mode: two consecutive two-finger taps toggle ToDesk-style smart
+    // zoom (2x centered at the tapped point). Mouse mode keeps two-finger
+    // tap = right click.
+    if (ffiModel.touchMode) {
+      if (canvasLocked) return;
+      final now = DateTime.now();
+      final isSecondTap = _lastDoubleFinerTapTime != null &&
+          now.difference(_lastDoubleFinerTapTime!) <
+              const Duration(milliseconds: 300);
+      _lastDoubleFinerTapTime = isSecondTap ? null : now;
+      if (!isSecondTap) return;
+      ffi.canvasModel.updateScale(_smartZoomed ? 0.5 : 2.0, d.localPosition);
+      setState(() => _smartZoomed = !_smartZoomed);
+      return;
+    }
+
     // mobile mouse mode or desktop touch screen
     final isMobileMouseMode = isMobile && !ffiModel.touchMode;
     // We can't use `d.localPosition` here because it's always (0, 0) on desktop.
@@ -451,6 +469,11 @@ class _RawTouchGestureDetectorRegionState
     _lastTapDownDetails = null;
     if (isNotTouchBasedDevice()) {
       return;
+    }
+    // A pinch gesture consumes any pending smart-zoom state.
+    if (!isSpecialHoldDragActive) {
+      if (_smartZoomed) setState(() => _smartZoomed = false);
+      _lastDoubleFinerTapTime = null;
     }
     if (isSpecialHoldDragActive) {
       // Initialize the last focal point to calculate deltas manually.

@@ -661,8 +661,30 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                                   icon: Icon(gFFI.ffiModel.touchMode
                                       ? Icons.touch_app
                                       : Icons.mouse),
-                                  onPressed: () => setState(
-                                      () => _showGestureHelp = !_showGestureHelp),
+                                  // Fork: tap toggles the mode directly
+                                  // (ToDesk/向日葵 keep this one tap away);
+                                  // long press still opens the gesture help.
+                                  onPressed: () {
+                                    gFFI.ffiModel.toggleTouchMode();
+                                    final v = gFFI.ffiModel.touchMode
+                                        ? 'Y'
+                                        : 'N';
+                                    bind.mainSetLocalOption(
+                                        key: kOptionTouchMode, value: v);
+                                    // Exit relative mouse mode when
+                                    // switching to touch mode.
+                                    if (gFFI.ffiModel.touchMode) {
+                                      gFFI.inputModel
+                                          .setRelativeMouseMode(false);
+                                    }
+                                    showToast(translate(gFFI.ffiModel.touchMode
+                                        ? 'Touch mode'
+                                        : 'Mouse mode'));
+                                    setState(() {});
+                                  },
+                                  onLongPress: () => setState(
+                                      () => _showGestureHelp =
+                                          !_showGestureHelp),
                                 ),
                             ]) +
                   (isWeb
@@ -844,6 +866,27 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
     final menus = toolbarControls(context, id, gFFI);
 
     final List<PopupMenuEntry<int>> more = [
+      // Fork: in-session file transfer entry (upstream only offers it from
+      // the desktop toolbar; on mobile it required disconnecting first).
+      PopupMenuItem<int>(
+        child: Row(children: [
+          Icon(Icons.folder_copy_outlined,
+              size: 20, color: Theme.of(context).colorScheme.primary),
+          SizedBox(width: 10),
+          Text(translate('Transfer file')),
+        ]),
+        value: -1,
+      ),
+      PopupMenuDivider(),
+      if (mobileActionMenus.isNotEmpty)
+        PopupMenuItem<int>(
+          enabled: false,
+          child: Text(translate('Device'),
+              style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).hintColor,
+                  fontWeight: FontWeight.bold)),
+        ),
       ...mobileActionMenus
           .asMap()
           .entries
@@ -851,6 +894,14 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
               PopupMenuItem<int>(child: e.value.getChild(), value: e.key))
           .toList(),
       if (mobileActionMenus.isNotEmpty) PopupMenuDivider(),
+      PopupMenuItem<int>(
+        enabled: false,
+        child: Text(translate('Display'),
+            style: TextStyle(
+                fontSize: 12,
+                color: Theme.of(context).hintColor,
+                fontWeight: FontWeight.bold)),
+      ),
       ...menus
           .asMap()
           .entries
@@ -867,6 +918,10 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
         elevation: 8,
       );
       if (index != null) {
+        if (index == -1) {
+          connect(context, id, isFileTransfer: true);
+          return;
+        }
         if (index < mobileActionMenus.length) {
           mobileActionMenus[index].onPressed?.call();
         } else if (index < mobileActionMenus.length + more.length) {
@@ -1482,15 +1537,46 @@ void showOptions(
     var popupDialogMenus = List<Widget>.empty(growable: true);
     final resolution = getResolutionMenu(gFFI, id);
     if (resolution != null) {
-      popupDialogMenus.add(ListTile(
-        contentPadding: EdgeInsets.zero,
-        visualDensity: VisualDensity.compact,
-        title: resolution.child,
-        onTap: () {
-          close();
-          resolution.onPressed?.call();
-        },
-      ));
+      // Fork: inline the resolution radios instead of a second dialog, so
+      // adjusting resolution stays in context.
+      final pi = gFFI.ffiModel.pi;
+      final display =
+          pi.tryGetDisplayIfNotAllDisplay(display: pi.currentDisplay);
+      if (display != null) {
+        popupDialogMenus.add(Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              visualDensity: VisualDensity.compact,
+              title: Text(translate('Resolution')),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 200),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: pi.resolutions
+                      .map((e) => getRadio<String>(
+                            Text('${e.width}x${e.height}'),
+                            '${e.width}x${e.height}',
+                            '${display.width}x${display.height}',
+                            (value) {
+                              bind.sessionChangeResolution(
+                                sessionId: gFFI.sessionId,
+                                display: pi.currentDisplay,
+                                width: e.width,
+                                height: e.height,
+                              );
+                            },
+                          ))
+                      .toList(),
+                ),
+              ),
+            ),
+            const Divider(color: MyTheme.border),
+          ],
+        ));
+      }
     }
     final virtualDisplayMenu = getVirtualDisplayMenu(gFFI, id);
     if (virtualDisplayMenu != null) {

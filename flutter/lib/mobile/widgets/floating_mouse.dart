@@ -200,7 +200,7 @@ class _FloatingMouseState extends State<FloatingMouse> {
   bool _isInitialized = false;
   double _baseMouseScale = 1.0;
   double _mouseScale = 1.0;
-  bool _isExpanded = true;
+  bool _isExpanded = false;
   bool _isScrolling = false;
   Offset? _scrollCenter;
   double _snappedPointerAngle = 0.0;
@@ -275,9 +275,13 @@ class _FloatingMouseState extends State<FloatingMouse> {
   void _resetPosition() {
     setState(() {
       final size = MediaQuery.of(context).size;
+      // Start collapsed at the bottom-right corner, above the bottom bar,
+      // instead of blocking the center of the remote screen.
       _position = Offset(
-        (size.width - _baseMouseWidth * _mouseScale) / 2,
-        (size.height - _baseMouseHeight * _mouseScale) / 2,
+        (size.width - _baseMouseWidth * _mouseScale - 16.0)
+            .clamp(8.0, double.infinity),
+        (size.height - _baseMouseHeight * _mouseScale - 150.0)
+            .clamp(8.0, double.infinity),
       );
       _isInitialized = true;
     });

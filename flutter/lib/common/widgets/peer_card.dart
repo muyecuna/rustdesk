@@ -592,6 +592,35 @@ abstract class BasePeerCard extends StatelessWidget {
     if (isWindows && peer.platform == kPeerPlatformWindows) {
       menuItems.add(_rdpAction(context, peer.id));
     }
+    // Fork: pre-select touch/mouse mode before connecting (the choice is
+    // read from kOptionTouchMode when the session starts).
+    if (isMobile) {
+      menuItems.add(MenuEntrySubMenu<String>(
+        text: translate('Connection mode'),
+        dismissParentOnCanceled: true,
+        padding: menuPadding,
+        entries: [
+          MenuEntryButton<String>(
+            childBuilder: (style) => Text(translate('Touch mode'), style: style),
+            proc: () {
+              bind.mainSetLocalOption(key: kOptionTouchMode, value: 'Y');
+              showToast(translate('Touch mode'));
+            },
+            padding: menuPadding,
+            dismissOnClicked: true,
+          ),
+          MenuEntryButton<String>(
+            childBuilder: (style) => Text(translate('Mouse mode'), style: style),
+            proc: () {
+              bind.mainSetLocalOption(key: kOptionTouchMode, value: 'N');
+              showToast(translate('Mouse mode'));
+            },
+            padding: menuPadding,
+            dismissOnClicked: true,
+          ),
+        ],
+      ));
+    }
     menuItems.add(MenuEntryDivider<String>());
     menuItems.add(_requestApprovalAction(context));
     // menuItems.add(await _openNewConnInOptAction(peer.id));

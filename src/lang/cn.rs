@@ -435,6 +435,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Switch Sides", "反转访问方向"),
         ("Please confirm if you want to share your desktop?", "请确认是否要让对方访问你的桌面？"),
         ("Display", "显示"),
+        ("Device", "设备"),
         ("Default View Style", "默认显示方式"),
         ("Default Scroll Style", "默认滚动方式"),
         ("Default Image Quality", "默认图像质量"),

@@ -1901,8 +1901,14 @@ class VirtualMouseMode with ChangeNotifier {
   }
 
   void loadOptions() {
-    _showVirtualMouse =
-        bind.mainGetLocalOption(key: kOptionShowVirtualMouse) == 'Y';
+    // Fork default: enable the virtual mouse widgets (wheel bar + left/right
+    // buttons) in mouse mode unless the user explicitly turned them off, so
+    // pointer mode works out of the box like ToDesk/向日葵.
+    final savedVirtualMouse =
+        bind.mainGetLocalOption(key: kOptionShowVirtualMouse);
+    _showVirtualMouse = savedVirtualMouse.isEmpty
+        ? _shouldShow()
+        : savedVirtualMouse == 'Y';
     _virtualMouseScale = double.tryParse(
             bind.mainGetLocalOption(key: kOptionVirtualMouseScale)) ??
         1.0;
