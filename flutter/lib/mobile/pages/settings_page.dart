@@ -736,6 +736,21 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
     final settings = SettingsList(
       sections: [
         customClientSection,
+        SettingsSection(
+          title: Text(translate('QQ Group')),
+          tiles: [
+            SettingsTile(
+              title: Text(translate('Support & Feedback')),
+              description: Text(translate('Join our QQ group for help and updates')),
+              leading: Icon(Icons.groups),
+              onPressed: (context) async {
+                const url = 'https://qm.qq.com/q/1gsiO71j58';
+                await launchUrl(Uri.parse(url),
+                    mode: LaunchMode.externalApplication);
+              },
+            ),
+          ],
+        ),
         if (!bind.isDisableAccount())
           SettingsSection(
             title: Text(translate('Account')),
@@ -1218,6 +1233,18 @@ void showAbout(OverlayDialogManager dialogManager) {
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
               child: Text('rustdesk.com',
+                  style: TextStyle(
+                    decoration: TextDecoration.underline,
+                  )),
+            )),
+        InkWell(
+            onTap: () async {
+              const url = 'https://qm.qq.com/q/1gsiO71j58';
+              await launchUrl(Uri.parse(url));
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text(translate('QQ Group'),
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),

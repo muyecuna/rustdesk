@@ -312,15 +312,8 @@ class ScamWarningDialogState extends State<ScamWarningDialog> {
         borderRadius: BorderRadius.circular(20.0),
         child: SingleChildScrollView(
           child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-                colors: [
-                  Color(0xffe242bc),
-                  Color(0xfff4727c),
-                ],
-              ),
+            decoration: const BoxDecoration(
+              color: Color(0xFFDC2626),
             ),
             padding: EdgeInsets.all(25.0),
             child: Column(

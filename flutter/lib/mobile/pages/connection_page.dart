@@ -87,6 +87,7 @@ class _ConnectionPageState extends State<ConnectionPage> {
           if (!bind.isCustomClient() && !isIOS)
             Obx(() => _buildUpdateUI(stateGlobal.updateUrl.value)),
           _buildRemoteIDTextField(),
+          _buildQQGroupEntry(),
         ])),
         SliverFillRemaining(
           hasScrollBody: true,
@@ -94,6 +95,60 @@ class _ConnectionPageState extends State<ConnectionPage> {
         )
       ],
     ).marginOnly(top: 2, left: 10, right: 10);
+  }
+
+  /// UI for the QQ group entry (support & feedback / app updates via group files).
+  Widget _buildQQGroupEntry() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return InkWell(
+      onTap: () async {
+        const url = 'https://qm.qq.com/q/1gsiO71j58';
+        await launchUrl(Uri.parse(url));
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+        decoration: BoxDecoration(
+          color: isDark ? MyTheme.darkAccentSoftBg : MyTheme.accentSoftBg,
+          border: Border.all(
+            color: isDark ? MyTheme.darkBorder : MyTheme.accentSoftBorder,
+            width: 0.5,
+          ),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                color: isDark ? MyTheme.darkAccent : MyTheme.accent,
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Text('Q',
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                translate('QQ Group'),
+                style: TextStyle(
+                    fontSize: 13,
+                    color: isDark
+                        ? MyTheme.darkAccentText
+                        : MyTheme.accentSoftText),
+              ),
+            ),
+            Icon(Icons.chevron_right,
+                size: 18,
+                color: isDark ? MyTheme.darkAccentText : MyTheme.accent),
+          ],
+        ),
+      ).marginOnly(bottom: 8),
+    );
   }
 
   /// Callback for the connect button.
@@ -138,7 +193,7 @@ class _ConnectionPageState extends State<ConnectionPage> {
             child: Container(
                 alignment: AlignmentDirectional.center,
                 width: double.infinity,
-                color: Colors.pinkAccent,
+                color: const Color(0xFFDC2626),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(translate('Download new version'),
                     style: const TextStyle(
@@ -155,7 +210,13 @@ class _ConnectionPageState extends State<ConnectionPage> {
         child: Ink(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.all(Radius.circular(13)),
+            borderRadius: BorderRadius.all(Radius.circular(14)),
+            border: Border.all(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? MyTheme.darkBorder
+                  : MyTheme.border,
+              width: 0.5,
+            ),
           ),
           child: Row(
             children: <Widget>[
