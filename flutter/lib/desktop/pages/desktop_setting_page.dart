@@ -2677,8 +2677,25 @@ class _AboutState extends State<_About> {
                     translate('Website'),
                     style: linkStyle,
                   ).marginSymmetric(vertical: 4.0)),
+              InkWell(
+                  onTap: () {
+                    launchUrlString('https://qm.qq.com/q/1gsiO71j58');
+                  },
+                  child: Text(
+                    translate('QQ Group'),
+                    style: linkStyle,
+                  ).marginSymmetric(vertical: 4.0)),
               Container(
-                decoration: const BoxDecoration(color: Color(0xFF2c8cff)),
+                decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? MyTheme.darkAccentSoftBg
+                        : MyTheme.accentSoftBg,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? MyTheme.darkBorder
+                            : MyTheme.accentSoftBorder,
+                        width: 0.5)),
                 padding:
                     const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
                 child: SelectionArea(
@@ -2690,13 +2707,21 @@ class _AboutState extends State<_About> {
                         children: [
                           Text(
                             'Copyright © ${DateTime.now().toString().substring(0, 4)} Purslane Tech Pte. Ltd.\n$license',
-                            style: const TextStyle(color: Colors.white),
+                            style: TextStyle(
+                                color: Theme.of(context)
+                                            .brightness ==
+                                        Brightness.dark
+                                    ? MyTheme.darkAccentText
+                                    : MyTheme.accentSoftText),
                           ),
                           Text(
                             translate('Slogan_tip'),
                             style: TextStyle(
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white),
+                                color: Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? MyTheme.darkAccentText
+                                    : MyTheme.accentSoftText),
                           )
                         ],
                       ),

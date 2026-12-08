@@ -327,11 +327,13 @@ class ToolbarState {
 class _ToolbarTheme {
   static const Color blueColor = MyTheme.button;
   static const Color hoverBlueColor = MyTheme.accent;
-  static Color inactiveColor = Colors.grey[800]!;
-  static Color hoverInactiveColor = Colors.grey[850]!;
+  // Slate chips: dark enough for the forced-white icons on the light theme,
+  // still visible against the obsidian dark surface.
+  static Color inactiveColor = const Color(0xFF475569);
+  static Color hoverInactiveColor = const Color(0xFF64748B);
 
-  static const Color redColor = Colors.redAccent;
-  static const Color hoverRedColor = Colors.red;
+  static const Color redColor = Color(0xFFDC2626);
+  static const Color hoverRedColor = Color(0xFFB91C1C);
   // kMinInteractiveDimension
   static const double height = 20.0;
   static const double dividerHeight = 12.0;

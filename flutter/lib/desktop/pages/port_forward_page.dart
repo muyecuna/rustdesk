@@ -135,7 +135,7 @@ class _PortForwardPageState extends State<PortForwardPage>
           offstage: pfs.isEmpty && !widget.isRDP,
           child: Container(
               height: 45,
-              color: const Color(0xFF007F00),
+              color: const Color(0xFF059669),
               child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -146,7 +146,9 @@ class _PortForwardPageState extends State<PortForwardPage>
                     Text(
                       translate('not_close_tcp_tip'),
                       style: const TextStyle(
-                          fontSize: 10, color: Color(0xFFDDDDDD), height: 1.2),
+                          fontSize: 10,
+                          color: Colors.white70,
+                          height: 1.2),
                     )
                   ])).marginOnly(bottom: 8),
         ));
@@ -262,8 +264,8 @@ class _PortForwardPageState extends State<PortForwardPage>
       decoration: BoxDecoration(
           color: index % 2 == 0
               ? MyTheme.currentThemeMode() == ThemeMode.dark
-                  ? const Color(0xFF202020)
-                  : const Color(0xFFF4F5F6)
+                  ? const Color(0xFF151924)
+                  : const Color(0xFFF1F5F9)
               : Theme.of(context).colorScheme.background),
       child: Row(children: [
         text(pf.localPort.toString()),

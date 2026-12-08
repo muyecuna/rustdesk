@@ -163,12 +163,12 @@ void changeIdDialog() {
                             e.name,
                             style: TextStyle(
                                 color: checked
-                                    ? const Color(0xFF0A9471)
-                                    : Color.fromARGB(255, 198, 86, 157)),
+                                    ? const Color(0xFF059669)
+                                    : Color(0xFF64748B)),
                           ),
                           backgroundColor: checked
-                              ? const Color(0xFFD0F7ED)
-                              : Color.fromARGB(255, 247, 205, 232));
+                              ? const Color(0xFFECFDF5)
+                              : Color(0xFFF1F5F9));
                     }).toList(),
                   )).marginOnly(bottom: 8)
               : SizedBox.shrink(),
