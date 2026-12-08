@@ -1233,12 +1233,21 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    hbb_common::config::APP_NAME.read().unwrap().clone()
+    let name = hbb_common::config::APP_NAME.read().unwrap().clone();
+    if name == "RustDesk" {
+        // Fork identity: normalize the default so every reader (including
+        // Android, where core_main() may not run before the UI reads it)
+        // sees the fork brand.
+        return "YuYan".to_owned();
+    }
+    name
 }
 
 #[inline]
 pub fn is_rustdesk() -> bool {
-    hbb_common::config::APP_NAME.read().unwrap().eq("RustDesk")
+    // Fork build: never treated as upstream RustDesk, so translate() always
+    // re-brands strings that mention "RustDesk".
+    false
 }
 
 #[inline]
