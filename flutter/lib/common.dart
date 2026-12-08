@@ -4338,3 +4338,5 @@ Widget? buildAvatarWidget({
     ),
   );
 }
+
+// UI theme rework: see UI_COLOR_AUDIT.md for the token mapping.
