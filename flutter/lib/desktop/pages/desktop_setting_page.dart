@@ -2706,8 +2706,7 @@ class _AboutState extends State<_About> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Copyright © ${DateTime.now().toString().substring(0, 4)} muyecuna · 雨燕
-Based on RustDesk (AGPL-3.0)',
+                            'Copyright © ${DateTime.now().toString().substring(0, 4)} muyecuna · 雨燕\nBased on RustDesk (AGPL-3.0)',
                             style: TextStyle(
                                 color: Theme.of(context)
                                             .brightness ==
