@@ -1,5 +1,12 @@
 name: Full Flutter CI
 
+# The reusable flutter-build.yml declares jobs with `permissions:
+# contents: write` (SBOM job). A reusable-workflow chain may only keep or
+# lower permissions, never elevate -- so the caller must grant them here,
+# otherwise GitHub rejects the whole run with startup_failure.
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   pull_request:
