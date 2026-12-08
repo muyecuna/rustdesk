@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
-const sidebarColor = Color(0xFF0C6AF6);
-const backgroundStartColor = Color(0xFF0583EA);
-const backgroundEndColor = Color(0xFF0697EA);
+import '../../common.dart';
+
+// Deprecated flat-blue palette kept for compatibility; the title bar itself
+// is now theme-aware (see DesktopTitleBar below).
+const sidebarColor = Color(0xFF10131A);
+const backgroundStartColor = Color(0xFF10131A);
+const backgroundEndColor = Color(0xFF10131A);
 
 class DesktopTitleBar extends StatelessWidget {
   final Widget? child;
@@ -11,13 +15,16 @@ class DesktopTitleBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [backgroundStartColor, backgroundEndColor],
-            stops: [0.0, 1.0]),
+      decoration: BoxDecoration(
+        color: isDark ? MyTheme.darkSurface : Colors.white,
+        border: Border(
+          bottom: BorderSide(
+            color: isDark ? MyTheme.darkBorder : MyTheme.border,
+            width: 0.5,
+          ),
+        ),
       ),
       child: Row(
         children: [
